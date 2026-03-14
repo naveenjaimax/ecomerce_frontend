@@ -2,7 +2,7 @@ import { apiSlice } from "../../app/api/apiSlice";
 
 export const productApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    
+
     getProductsByCategory: builder.query({
       query: (slug) => ({
         url: `/products/category/${slug}`,
@@ -17,10 +17,16 @@ export const productApiSlice = apiSlice.injectEndpoints({
       }),
     }),
 
+    getProductDetail: builder.query({
+      query: (id) => `/products/product-details/${id}`,
+    }),
+
+
   }),
 });
 
 export const {
   useGetProductsByCategoryQuery,
-  useGetProductsBySubCategoryQuery
+  useGetProductsBySubCategoryQuery,
+  useGetProductDetailQuery
 } = productApiSlice;

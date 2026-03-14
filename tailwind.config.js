@@ -27,6 +27,19 @@ export default {
 
       },
 
+
+      fontFamily: {
+        brand: [
+          "Inter",
+          "Poppins",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica",
+          "Arial",
+          "sans-serif"
+        ]
+      },
+
       boxShadow: {
         soft: "var(--shadow-soft)"
       }

@@ -14,25 +14,25 @@ const Dashboard = () => {
       </section>
 
       {/* CATEGORIES */}
-      <section className="">
+      {/* <section className="">
         <Container >
           <CategorySection />
         </Container>
-      </section>
+      </section> */}
 
       {/* BEST SELLERS */}
-      <section className="py-10">
+      {/* <section className="py-10">
         <Container>
           Best Sellers
         </Container>
-      </section>
+      </section> */}
 
       {/* NEW ARRIVALS */}
-      <section className="py-10">
+      {/* <section className="py-10">
         <Container>
           New Arrivals
         </Container>
-      </section>
+      </section> */}
 
     </div>
   );

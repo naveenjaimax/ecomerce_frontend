@@ -30,6 +30,7 @@ export const authApiSlice = apiSlice.injectEndpoints({
             );
           }
 
+          console.log(user,'user12')
           saveAuthToCookie(user);
         } catch (err) {
           console.log(err);
