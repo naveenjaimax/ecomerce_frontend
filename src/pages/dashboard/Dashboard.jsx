@@ -1,6 +1,12 @@
 import Container from "../../components/layout/Container";
 import CategorySection from "../../components/sections/CategorySection";
 import HeroBanner from "../../components/sections/HeroBanner";
+import NewArrivals from "../../components/layout/newarraivals";
+import EditorialGrid from "../../components/layout/setin5";
+import TrendingNow from "../../components/layout/section8";
+import CuratedLooks from "../../components/layout/section7";
+import ShopTheLook from "../../components/layout/setion4";
+import MoneyBackBanner from "../../components/layout/Section1";
 
 const Dashboard = () => {
   return (
@@ -13,26 +19,15 @@ const Dashboard = () => {
         </Container>
       </section>
 
-      {/* CATEGORIES */}
-      {/* <section className="">
-        <Container >
-          <CategorySection />
-        </Container>
-      </section> */}
+      <NewArrivals />
+      <TrendingNow />
 
-      {/* BEST SELLERS */}
-      {/* <section className="py-10">
-        <Container>
-          Best Sellers
-        </Container>
-      </section> */}
+      <CategorySection />
 
-      {/* NEW ARRIVALS */}
-      {/* <section className="py-10">
-        <Container>
-          New Arrivals
-        </Container>
-      </section> */}
+      <EditorialGrid />
+      <CuratedLooks />
+      <ShopTheLook />
+      <MoneyBackBanner />
 
     </div>
   );

@@ -20,7 +20,7 @@ export const authApiSlice = apiSlice.injectEndpoints({
       async onQueryStarted(arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-         const user = data.data;
+          const user = data.data;
 
           // only update auth if register OTP
           if (arg.otpType === "register") {
@@ -30,7 +30,7 @@ export const authApiSlice = apiSlice.injectEndpoints({
             );
           }
 
-          console.log(user,'user12')
+          console.log(user, 'user12')
           saveAuthToCookie(user);
         } catch (err) {
           console.log(err);
@@ -56,7 +56,7 @@ export const authApiSlice = apiSlice.injectEndpoints({
       async onQueryStarted(arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-           const user = data.data;
+          const user = data.data;
 
           dispatch(
             setCredentials(
@@ -85,6 +85,13 @@ export const authApiSlice = apiSlice.injectEndpoints({
         body: data,
       }),
     }),
+
+    logoutUser: builder.mutation({
+      query: () => ({
+        url: "/user/logout",
+        method: "POST",
+      }),
+    }),
   }),
 });
 
@@ -95,4 +102,6 @@ export const {
   useLoginUserMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
+  useLogoutUserMutation,   // ← add this
+
 } = authApiSlice;

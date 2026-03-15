@@ -1125,7 +1125,7 @@ const AuthCardContent = ({ mode, setMode }) => (
       }
     </div>
 
-    <div className="bg-gray-50 px-8 py-5 flex flex-col items-center gap-4 border-t border-gray-100">
+    {/* <div className="bg-gray-50 px-8 py-5 flex flex-col items-center gap-4 border-t border-gray-100">
       <span className="text-[12px] text-gray-400 font-medium">OR</span>
       <button type="button"
         className="flex items-center gap-3 border border-gray-200 rounded-full px-6 py-2.5
@@ -1134,7 +1134,7 @@ const AuthCardContent = ({ mode, setMode }) => (
         <GoogleIcon />
         Continue with Google
       </button>
-    </div>
+    </div> */}
   </>
 );
 

@@ -1,144 +1,141 @@
-const cards = [
+import { Link } from "react-router-dom";
+import { useGetTopSellersQuery } from "../sections/categroryapisice";
+
+// ── Fallback dummy cards shown when API returns no data ──
+const DUMMY_CARDS = [
   {
-    id: 1,
-    image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
-    title: "Voyage Edit",
+    id:       "dummy-1",
+    image:    "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&q=80",
+    title:    "Voyage Edit",
     subtitle: "Escape into effortless style",
+    link:     "/",
   },
   {
-    id: 2,
-    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80",
-    title: "Refined Textured Edit",
+    id:       "dummy-2",
+    image:    "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80",
+    title:    "Refined Textured Edit",
     subtitle: "Tailored lines meet artful expression",
+    link:     "/",
   },
   {
-    id: 3,
-    image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80",
-    title: "Move & Play",
+    id:       "dummy-3",
+    image:    "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=80",
+    title:    "Move & Play",
     subtitle: "Bright comfort crafted for little explorers",
+    link:     "/",
   },
   {
-    id: 4,
-    image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80",
-    title: "New Launch – Truly SMA",
+    id:       "dummy-4",
+    image:    "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80",
+    title:    "New Launch – Truly SMA",
     subtitle: "Rustic modernism & effortless styles",
+    link:     "/",
   },
 ];
 
 const EditorialGrid = () => {
+  const { data, isLoading } = useGetTopSellersQuery(4);
+
+  // real response: { success, message, data: [...] }
+  const apiProducts = data?.data || [];
+
+  // map real products into card shape
+  const apiCards = apiProducts.slice(0, 4).map((product) => {
+    const primaryImage = [...(product.images || [])]
+      .sort((a, b) =>
+        a.isPrimary === b.isPrimary
+          ? a.sortOrder - b.sortOrder
+          : a.isPrimary ? -1 : 1
+      )[0]?.url || "";
+
+    return {
+      id:       product._id,
+      image:    primaryImage,
+      title:    product.name,
+      subtitle: product.shortDescription || product.brand || "",
+      link:     `/product/${product._id}`,
+    };
+  });
+
+  // if API returned no data use the 4 dummy cards as fallback
+  const cards = apiCards.length > 0 ? apiCards : DUMMY_CARDS;
+
   return (
-    <>
-      <style>{`
-        .eg-section {
-          font-family: Arial, sans-serif;
-          background: #fff;
-          padding: 40px 24px 56px;
-        }
-        .eg-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 24px;
-          max-width: 900px;
-          margin: 0 auto;
-        }
-        .eg-card {
-          position: relative;
-          border-radius: 4px;
-          overflow: visible;
-          cursor: pointer;
-        }
-        /* Image container — takes top ~65% of card height */
-        .eg-img-wrap {
-          position: relative;
-          width: 100%;
-          padding-top: 75%;        /* aspect ratio of image area */
-          border-radius: 4px;
-          overflow: hidden;
-          background: #f5f5f5;
-        }
-        .eg-img-wrap img {
-          position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          object-position: top center;
-          display: block;
-          transition: transform 0.4s ease;
-        }
-        .eg-card:hover .eg-img-wrap img {
-          transform: scale(1.04);
-        }
-        /* White info box — overlaps bottom of image */
-        .eg-info {
-          position: relative;
-          margin: -48px 12px 0;   /* negative margin pulls it UP over image */
-          background: #fff;
-          border-radius: 4px;
-          padding: 14px 16px 16px;
-          box-shadow: 0 1px 6px rgba(0,0,0,0.08);
-          z-index: 2;
-        }
-        .eg-info h3 {
-          margin: 0 0 4px;
-          font-size: 15px;
-          font-weight: 600;
-          color: #111;
-          letter-spacing: -0.1px;
-          line-height: 1.3;
-        }
-        .eg-info p {
-          margin: 0 0 10px;
-          font-size: 12px;
-          color: #666;
-          line-height: 1.4;
-        }
-        .eg-shop {
-          display: inline-block;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 1.2px;
-          text-transform: uppercase;
-          color: #111;
-          text-decoration: none;
-          border-bottom: 1.5px solid #111;
-          padding-bottom: 1px;
-          transition: opacity 0.15s;
-        }
-        .eg-shop:hover { opacity: 0.55; }
+    <section className="bg-white py-10 px-6 pb-14">
 
-        /* Responsive */
-        @media (max-width: 600px) {
-          .eg-grid {
-            grid-template-columns: 1fr;
-            gap: 28px;
-          }
-          .eg-info {
-            margin: -44px 10px 0;
-          }
-        }
-      `}</style>
+      {/* Heading */}
+      <div className="max-w-[900px] mx-auto mb-8">
+        <h2 className="text-[22px] font-black uppercase tracking-[3px] text-[#111] m-0">
+          Top Sellers
+        </h2>
+        <div className="w-[40px] h-[3px] bg-[#ee7361] mt-1.5" />
+      </div>
 
-      <section className="eg-section">
-        <div className="eg-grid">
-          {cards.map((card) => (
-            <div className="eg-card" key={card.id}>
-              {/* Image */}
-              <div className="eg-img-wrap">
-                <img src={card.image} alt={card.title} />
-              </div>
+      <div className="max-w-[900px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-              {/* White info card overlapping bottom of image */}
-              <div className="eg-info">
-                <h3>{card.title}</h3>
-                <p>{card.subtitle}</p>
-                <a href="#" className="eg-shop">Shop Now</a>
-              </div>
+        {/* Loading skeletons — always 4 */}
+        {isLoading && [1, 2, 3, 4].map(i => (
+          <div key={i} className="relative animate-pulse">
+            <div className="w-full rounded bg-gray-200" style={{ paddingTop: "75%" }} />
+            <div className="-mt-12 mx-3 relative z-10 bg-white rounded shadow-sm p-4">
+              <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
+              <div className="h-3 bg-gray-200 rounded w-1/2 mb-3" />
+              <div className="h-3 bg-gray-200 rounded w-1/4" />
             </div>
-          ))}
-        </div>
-      </section>
-    </>
+          </div>
+        ))}
+
+        {/* Cards — real data or dummy fallback, always 4 */}
+        {!isLoading && cards.map((card) => (
+          <div key={card.id} className="relative group cursor-pointer">
+
+            {/* Image */}
+            <div
+              className="relative w-full rounded overflow-hidden bg-[#f5f5f5]"
+              style={{ paddingTop: "75%" }}
+            >
+              {card.image ? (
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  className="absolute inset-0 w-full h-full object-cover object-top
+                    transition-transform duration-400 group-hover:scale-105"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="#ccc" strokeWidth="1.5">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="M21 15l-5-5L5 21" />
+                  </svg>
+                </div>
+              )}
+            </div>
+
+            {/* Info card — overlaps bottom of image */}
+            <div className="relative z-10 -mt-12 mx-3 bg-white rounded shadow-sm px-4 pt-3.5 pb-4">
+              <h3 className="text-[15px] font-semibold text-[#111] leading-snug m-0 mb-1">
+                {card.title}
+              </h3>
+              <p className="text-[12px] text-gray-500 leading-snug m-0 mb-2.5 line-clamp-2">
+                {card.subtitle}
+              </p>
+              <Link
+                to={card.link}
+                className="text-[11px] font-bold uppercase tracking-[1.2px] text-[#111]
+                  no-underline border-b border-[#111] pb-[1px]
+                  hover:opacity-50 transition-opacity duration-150"
+              >
+                Shop Now
+              </Link>
+            </div>
+
+          </div>
+        ))}
+
+      </div>
+    </section>
   );
 };
 

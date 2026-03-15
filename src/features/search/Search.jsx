@@ -308,7 +308,7 @@ const SearchProductCard = ({ product }) => {
                 onMouseEnter={() => { setHoveredImg(true); setShowSizes(true); }}
                 onMouseLeave={() => { setHoveredImg(false); setShowSizes(false); }}
             >
-                <Link to={`/product/${product._id}`}> 
+                <Link to={`/product/${product._id}`}>
                     <img
                         src={hoveredImg && hoverImg ? hoverImg : primaryImg}
                         alt={product.name}

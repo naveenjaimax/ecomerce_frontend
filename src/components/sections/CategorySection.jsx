@@ -225,14 +225,14 @@ const CategorySection = () => {
       fallbackTitle: "Women's Wedding Wear",
       fallbackSub: "Under ₹999",
       fallbackImg:
-        "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=800&q=80",
+        "https://i.pinimg.com/736x/22/27/6e/22276e58928b282afcc75ca3506e5225.jpg",
     },
     {
       cat: menCat,
       fallbackTitle: "Kurtas For Men",
       fallbackSub: "All Under ₹699",
       fallbackImg:
-        "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=80",
+        "https://i.pinimg.com/736x/0e/4d/d4/0e4dd463984c3d9d178120869d9f7eaa.jpg",
     },
   ];
 
@@ -252,55 +252,33 @@ const CategorySection = () => {
               className="relative flex-1 overflow-hidden cursor-pointer group bg-gray-100 h-[480px]"
               onClick={() => navigate(`/search?q=${encodeURIComponent(title)}`)}
             >
-              {/* ── Background image ── */}
+              {/* Background image */}
               <img
                 src={image}
                 alt={title}
-                className="absolute inset-0 w-full h-full object-cover object-center
-                  transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
               />
 
-              {/* ── Dark gradient overlay from bottom ── */}
-              <div className="absolute inset-0 bg-gradient-to-t
-                from-black/70 via-black/30 to-transparent" />
+              {/* Dark gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-              {/* ── Content — centered horizontally, positioned at bottom 30% ── */}
+              {/* Content */}
               <div className="absolute inset-0 flex flex-col items-center justify-end pb-16 px-6">
 
-                {/* Title */}
-                <h2
-                  className="text-white font-black uppercase text-center m-0 leading-tight"
-                  style={{
-                    fontSize: "clamp(22px, 3vw, 42px)",
-                    letterSpacing: "1px",
-                    fontFamily: "Arial, sans-serif",
-                    textShadow: "0 2px 12px rgba(0,0,0,0.5)",
-                  }}
-                >
+                <h2 className="text-white font-black uppercase text-center leading-tight text-2xl md:text-3xl lg:text-4xl tracking-wide drop-shadow-lg">
                   {title}
                 </h2>
 
-                {/* Subtitle */}
-                <p
-                  className="text-white font-semibold text-center mt-2 mb-5 m-0"
-                  style={{
-                    fontSize: "clamp(14px, 1.5vw, 20px)",
-                    textShadow: "0 1px 6px rgba(0,0,0,0.5)",
-                  }}
-                >
+                <p className="text-white font-semibold text-center mt-2 mb-5 text-sm md:text-base lg:text-lg drop-shadow-md">
                   {subtitle}
                 </p>
 
-                {/* Shop Now button */}
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     navigate(`/search?q=${encodeURIComponent(title)}`);
                   }}
-                  className="bg-white text-[#111] text-[14px] font-semibold
-                    px-10 py-2.5 border-none cursor-pointer
-                    hover:bg-[#ee7361] hover:text-white
-                    transition-colors duration-200 tracking-wide"
+                  className="bg-white text-[#111] text-sm font-semibold px-10 py-2.5 tracking-wide transition-colors duration-200 hover:bg-[#ed7866] hover:text-white"
                 >
                   Shop Now
                 </button>
