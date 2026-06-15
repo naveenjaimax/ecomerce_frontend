@@ -22,6 +22,8 @@ export const saveAuthToCookie = (data) => {
 export const getAuthFromCookie = () => {
   const cookie = Cookies.get(COOKIE_NAME);
   if (!cookie) return null;
+
+  console.log(cookie,"cookies")
   try {
     return JSON.parse(cookie);
   } catch {

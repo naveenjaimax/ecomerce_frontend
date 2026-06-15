@@ -1257,7 +1257,7 @@ const Navbar = () => {
         {/* Brand */}
         <Link to="/" className="text-2xl font-bold shrink-0 no-underline">
           <span className="text-[#ef8f65] italic font-extrabold">vedas</span>
-          <span className="text-black font-semibold">trams</span>
+          <span className="text-black font-semibold">tras</span>
         </Link>
 
         {/* Desktop nav */}

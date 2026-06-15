@@ -27,7 +27,7 @@ const Dashboard = () => {
       <EditorialGrid />
       <CuratedLooks />
       <ShopTheLook />
-      <MoneyBackBanner />
+      {/* <MoneyBackBanner /> */}
 
     </div>
   );

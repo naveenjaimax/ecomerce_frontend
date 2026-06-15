@@ -20,6 +20,7 @@ const CartPage = () => {
   const [localQtys, setLocalQtys] = useState({});
 
   const cartItems = data?.data?.items || [];
+  console.log(cartItems,"cartItems")
 
   const getQty = (itemId, defaultQty) =>
     localQtys[itemId] !== undefined ? localQtys[itemId] : defaultQty;

@@ -83,6 +83,8 @@ import { useDispatch } from "react-redux";
 import { getAuthFromCookie } from "./utils/authCookies";
 import { setCredentials } from "./features/auth/authSlice";
 import { useEffect } from "react";
+import PaymentSuccess from "./features/checkout/Paymentsuccess";
+import PaymentFailed from "./features/checkout/Paymentfailed";
 
 function App() {
   const dispatch = useDispatch();
@@ -119,8 +121,8 @@ function App() {
         {/* ── Orders ── */}
         <Route path="/orders" element={<MyOrdersPage />} />
         <Route path="/orders/:id" element={<OrderDetailPage />} />
-
-        {/* ── User ── */}
+        <Route path="/order/success" element={<PaymentSuccess />} />
+        <Route path="/payment/failed" element={<PaymentFailed />} />
         <Route path="/wishlist" element={<WishlistPage />} />
         <Route path="/search" element={<SearchPage />} />
 
